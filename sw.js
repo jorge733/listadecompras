@@ -4,7 +4,7 @@
 // - Librerías externas (Firebase, Chart.js, escáner, fuentes): tienen versión fija en la URL,
 //   así que se sirven desde la caché y solo se descargan la primera vez.
 // - Todo lo demás (base de datos, login, anuncios, analítica, ListAI) no se intercepta.
-const VERSION = 'v52';
+const VERSION = 'v53';
 const CACHE_APP = `mis-listas-app-${VERSION}`;
 const CACHE_LIBRERIAS = 'mis-listas-librerias-v1'; // cambiarlo solo si cambian las URLs de librerías
 const TIEMPO_MAXIMO_RED = 3000;
@@ -79,6 +79,10 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+
+  // Las invitaciones (/l/CODIGO) las responde el servidor y redirigen a /?id=CODIGO;
+  // no deben guardarse como si fueran index.html.
+  if (url.origin === self.location.origin && (url.pathname.startsWith('/l/') || url.pathname.startsWith('/api/'))) return;
 
   if (url.origin === self.location.origin) {
     // Todas las páginas (incluido "/?id=CODIGO") son el mismo index.html.

@@ -236,7 +236,7 @@ async function compartirLista(lista) {
   try {
     await escribirListaCompletaFirebase(lista);
 
-    const urlCompartida = `${URL_PUBLICA_APP}?id=${encodeURIComponent(lista.id)}`;
+    const urlCompartida = urlInvitacionLista(lista);
     const mensajeTexto = `🛒 Te comparto la lista "${lista.nombre}" en vivo.\n🔑 Código de acceso: ${lista.id}`;
 
     if (navigator.share) {
@@ -257,6 +257,14 @@ async function compartirLista(lista) {
     console.warn('No se pudo compartir la lista:', error);
     mostrarToast("⚠️ Error al sincronizar en la nube");
   }
+}
+
+// Enlace de invitación: /l/CODIGO?n=Nombre. La función api/compartir.js arma la vista previa
+// (WhatsApp, Telegram…) con el nombre de la lista y luego abre la app con /?id=CODIGO.
+function urlInvitacionLista(lista) {
+  const nombre = String(lista.nombre || '').trim().slice(0, 60);
+  const base = `${URL_PUBLICA_APP}l/${encodeURIComponent(lista.id)}`;
+  return nombre ? `${base}?n=${encodeURIComponent(nombre)}` : base;
 }
 
 async function compartirListaActiva() {
