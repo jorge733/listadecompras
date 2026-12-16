@@ -4,7 +4,7 @@
 // - Librerías externas (Firebase, Chart.js, escáner, fuentes): tienen versión fija en la URL,
 //   así que se sirven desde la caché y solo se descargan la primera vez.
 // - Todo lo demás (base de datos, login, anuncios, analítica, ListAI) no se intercepta.
-const VERSION = 'v53';
+const VERSION = 'v54';
 const CACHE_APP = `mis-listas-app-${VERSION}`;
 const CACHE_LIBRERIAS = 'mis-listas-librerias-v1'; // cambiarlo solo si cambian las URLs de librerías
 const TIEMPO_MAXIMO_RED = 3000;
@@ -29,6 +29,7 @@ const ARCHIVOS_APP = [
   '/js/escaner.js',
   '/js/presupuesto.js',
   '/js/recetas.js',
+  '/js/despensa.js',
   '/js/ui.js',
   '/js/sincronizacion.js',
   '/js/listas.js',

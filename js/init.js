@@ -63,6 +63,7 @@ function cerrarModalActivoSeguro() {
     case 'recetasOverlay': cerrarModalRecetas(); break;
     case 'scannerOverlay': cerrarEscanerBarras(true); break;
     case 'focusScanProductOverlay': cerrarConfirmacionEscanerFocus(); break;
+    case 'despensaItemOverlay': cerrarFormularioDespensa(); break;
     case 'graficoOverlay': cerrarModalGrafico(); break;
     case 'presupuestoOverlay': cerrarModalPresupuesto(); break;
     default: activo.classList.remove('active');

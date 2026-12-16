@@ -2256,3 +2256,225 @@ html.shared-link-boot #sharedListLoadingOverlay {
   .shared-list-loading-card { transition: none !important; }
   .shared-list-loading-spinner { animation-duration: 1.6s; }
 }
+
+/* MI DESPENSA - refrigerador y despensa ilustrados */
+.nav-btn { position: relative; }
+.nav-badge {
+  position: absolute; top: 3px; right: 6px;
+  min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 999px; background: #f59e0b; color: #fff;
+  font-size: 0.68rem; font-weight: 900; line-height: 18px;
+  align-items: center; justify-content: center;
+}
+.nav-badge.vencido { background: var(--danger); }
+
+.pantry-header { text-align: center; margin-bottom: 14px; }
+.pantry-header h2 { font-size: 1.3rem; font-weight: 900; margin-bottom: 2px; }
+.pantry-header > p { color: var(--text-muted); font-weight: 600; font-size: 0.9rem; margin-bottom: 10px; }
+.pantry-summary { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px; }
+.pantry-chip {
+  padding: 5px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 800;
+  background: var(--tab-bg); color: var(--text);
+}
+.pantry-chip.vencido { background: #fee2e2; color: #b91c1c; }
+.pantry-chip.pronto { background: #fef3c7; color: #92400e; }
+.pantry-chip.ok { background: #d1fae5; color: #047857; }
+.pantry-actions { display: flex; gap: 8px; }
+.pantry-actions .btn-main-add { flex: 1; height: 48px; font-size: 1rem; border-radius: 14px; gap: 8px; }
+.btn-pantry-manual {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  height: 48px; padding: 0 16px; border-radius: 14px;
+  border: 1px solid var(--border); background: var(--card-bg); color: var(--text);
+  font-weight: 800; font-size: 0.95rem; cursor: pointer;
+}
+.pantry-legend {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px;
+  margin-top: 10px; font-size: 0.75rem; font-weight: 700; color: var(--text-muted);
+}
+.pantry-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.pantry-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.pantry-legend i.vencido, .pantry-item.vencido .pantry-dot { background: var(--danger); }
+.pantry-legend i.pronto, .pantry-item.pronto .pantry-dot { background: #f59e0b; }
+.pantry-legend i.semana, .pantry-item.semana .pantry-dot { background: #facc15; }
+.pantry-legend i.ok, .pantry-item.ok .pantry-dot { background: var(--success); }
+.pantry-item.sin-fecha .pantry-dot { background: #94a3b8; }
+
+.pantry-furniture { display: grid; gap: 22px; padding-bottom: 24px; }
+
+.fridge-title {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 900; font-size: 1rem; margin: 0 6px 6px;
+}
+.fridge-title small {
+  background: var(--tab-bg); color: var(--text-muted); border-radius: 999px;
+  padding: 1px 9px; font-size: 0.78rem; font-weight: 800;
+}
+
+/* Refrigerador */
+.fridge-body {
+  position: relative;
+  background: linear-gradient(90deg, #dfe7ef, #f4f7fa 35%, #e6ecf2);
+  border: 3px solid #b8c4d0;
+  border-radius: 26px;
+  padding: 10px;
+  display: grid; gap: 8px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12), inset 0 0 0 2px rgba(255,255,255,0.6);
+}
+.fridge-freezer, .fridge-main {
+  position: relative;
+  border-radius: 16px;
+  padding: 26px 34px 6px 10px;
+  box-shadow: inset 0 2px 10px rgba(15, 23, 42, 0.10);
+}
+.fridge-freezer { background: linear-gradient(180deg, #dbeafe, #eff6ff); }
+.fridge-main { background: linear-gradient(180deg, #fffdf2, #f8fafc 30%); padding-bottom: 8px; }
+.fridge-zone-label {
+  position: absolute; top: 6px; left: 12px;
+  font-size: 0.72rem; font-weight: 900; color: #475569; letter-spacing: 0.02em;
+}
+.fridge-handle {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  width: 8px; height: 46%; max-height: 120px; min-height: 30px;
+  border-radius: 6px; background: linear-gradient(90deg, #94a3b8, #cbd5e1);
+  box-shadow: 0 2px 4px rgba(15,23,42,0.2);
+}
+.fridge-main .pantry-shelf {
+  border-bottom: 5px solid rgba(148, 197, 230, 0.55);
+  box-shadow: 0 6px 6px -6px rgba(15, 23, 42, 0.25);
+}
+.fridge-freezer .pantry-shelf { border-bottom: 0; }
+.fridge-drawer {
+  position: relative; margin-top: 10px;
+  background: rgba(187, 247, 208, 0.35);
+  border: 2px solid rgba(134, 239, 172, 0.8);
+  border-radius: 12px;
+  padding: 22px 6px 2px;
+}
+.fridge-drawer .pantry-shelf { border-bottom: 0; box-shadow: none; min-height: 70px; }
+.fridge-drawer .fridge-zone-label { color: #15803d; }
+.fridge-feet { display: flex; justify-content: space-between; padding: 0 30px; }
+.fridge-feet span { width: 26px; height: 8px; background: #94a3b8; border-radius: 0 0 6px 6px; }
+
+/* Despensa (mueble de madera) */
+.cupboard-body {
+  background: linear-gradient(180deg, #f3e3cb, #ead2ae);
+  border: 10px solid #a9743f;
+  border-radius: 14px;
+  padding: 6px 10px 0;
+  box-shadow: 0 10px 24px rgba(120, 72, 25, 0.22), inset 0 4px 12px rgba(80, 45, 10, 0.18);
+}
+.cupboard-body .pantry-shelf {
+  border-bottom: 9px solid #b9824b;
+  box-shadow: 0 7px 6px -5px rgba(80, 45, 10, 0.35);
+  margin: 0 -10px; padding: 8px 10px 2px;
+}
+.cupboard-body .pantry-shelf:last-child { border-bottom: 0; box-shadow: none; }
+
+/* Repisas y productos */
+.pantry-shelf {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 6px;
+  min-height: 92px;
+  padding: 8px 0 2px;
+  position: relative;
+}
+.pantry-shelf-empty {
+  grid-column: 1 / -1; align-self: center; text-align: center;
+  font-size: 0.8rem; font-weight: 700; color: #64748b; opacity: 0.85;
+}
+.cupboard-body .pantry-shelf-empty { color: #7c5a35; }
+.pantry-item {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: none; border: 0; padding: 2px; cursor: pointer; min-width: 0;
+  font: inherit; color: #0f172a; border-radius: 10px;
+}
+.pantry-item-visual {
+  position: relative; width: 54px; height: 54px;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.pantry-item-visual img {
+  max-width: 100%; max-height: 100%; object-fit: contain;
+  filter: drop-shadow(0 3px 3px rgba(15, 23, 42, 0.28));
+  border-radius: 4px;
+}
+.pantry-emoji { font-size: 2.3rem; line-height: 1; filter: drop-shadow(0 3px 3px rgba(15, 23, 42, 0.22)); }
+.pantry-dot {
+  position: absolute; top: -2px; right: -2px;
+  width: 13px; height: 13px; border-radius: 50%;
+  border: 2px solid #fff;
+}
+.pantry-qty {
+  position: absolute; bottom: -2px; left: -4px;
+  background: #0f172a; color: #fff; border-radius: 999px;
+  font-size: 0.66rem; font-weight: 900; padding: 1px 5px;
+}
+.pantry-item-name {
+  max-width: 100%; font-size: 0.68rem; font-weight: 800; line-height: 1.15;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.pantry-item-date {
+  font-size: 0.62rem; font-weight: 800; line-height: 1.1;
+  padding: 1px 5px; border-radius: 6px; max-width: 100%;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background: rgba(255,255,255,0.75); color: #334155;
+}
+.pantry-item.vencido .pantry-item-date { background: #fee2e2; color: #b91c1c; }
+.pantry-item.pronto .pantry-item-date { background: #fef3c7; color: #92400e; }
+.pantry-item.vencido .pantry-item-visual { animation: pantryPulse 1.6s ease-in-out infinite; }
+@keyframes pantryPulse { 50% { transform: translateY(-2px); } }
+.pantry-item:active { transform: scale(0.94); }
+
+/* Formulario */
+.pantry-form-visual {
+  width: 96px; height: 96px; margin: 0 auto 10px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 20px; background: var(--tab-bg); overflow: hidden;
+  font-size: 3rem;
+}
+.pantry-form-visual img { max-width: 88%; max-height: 88%; object-fit: contain; }
+.pantry-form-card { text-align: left; }
+.pantry-form-card h3, .pantry-form-card > p { text-align: center; }
+.pantry-form-label { display: block; font-size: 0.84rem; font-weight: 800; color: var(--text-muted); margin-bottom: 6px; }
+.pantry-segment { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.pantry-segment button, .pantry-quick-dates button, .btn-pantry-secondary {
+  min-height: 42px; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--card-bg); color: var(--text); font: inherit; font-weight: 800; font-size: 0.85rem;
+  cursor: pointer; padding: 6px 8px;
+}
+.pantry-segment button.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.pantry-quick-dates { display: flex; flex-wrap: wrap; gap: 6px; }
+.pantry-quick-dates button { min-height: 36px; font-size: 0.78rem; flex: 1 1 auto; }
+.pantry-edit-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 10px; }
+.btn-pantry-secondary.danger { color: var(--danger); }
+.pantry-form-card .tutorial-actions { margin-top: 14px; }
+
+@media (max-width: 380px) {
+  .pantry-shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pantry-edit-actions { grid-template-columns: 1fr; }
+  .nav-btn span:not(.nav-badge) { font-size: 0.78rem; }
+}
+
+@media (prefers-color-scheme: dark) {
+  .fridge-body { background: linear-gradient(90deg, #334155, #475569 35%, #3b4a5e); border-color: #64748b; }
+  .fridge-freezer { background: linear-gradient(180deg, #1e3a5f, #24456e); }
+  .fridge-main { background: linear-gradient(180deg, #2b3a4e, #1e293b 30%); }
+  .fridge-zone-label { color: #cbd5e1; }
+  .fridge-drawer { background: rgba(22, 101, 52, 0.25); border-color: rgba(34, 197, 94, 0.45); }
+  .fridge-drawer .fridge-zone-label { color: #86efac; }
+  .cupboard-body { background: linear-gradient(180deg, #5b4127, #4a331d); border-color: #3b2714; }
+  .cupboard-body .pantry-shelf { border-bottom-color: #2f1f10; }
+  .cupboard-body .pantry-shelf-empty, .pantry-shelf-empty { color: #cbd5e1; }
+  .pantry-item { color: #f8fafc; }
+  .pantry-item-date { background: rgba(15, 23, 42, 0.7); color: #e2e8f0; }
+  .pantry-dot { border-color: #1e293b; }
+  .pantry-chip.vencido { background: #7f1d1d; color: #fecaca; }
+  .pantry-chip.pronto { background: #78350f; color: #fde68a; }
+  .pantry-chip.ok { background: #064e3b; color: #a7f3d0; }
+}
+
+@media (max-width: 460px) {
+  .nav-btn { flex-direction: column; gap: 2px; padding: 7px 2px; font-size: 0.74rem; line-height: 1.1; }
+  .nav-badge { top: 2px; right: 8px; }
+}
