@@ -129,6 +129,7 @@
       <button class="nav-btn active" id="navInicio" onclick="verSeccion('inicio')"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8"></path><path d="M5 10v10h14V10"></path><path d="M9 20v-6h6v6"></path></svg><span>Inicio</span></button>
       <button class="nav-btn" id="navMisListas" onclick="verSeccion('mis-listas')"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg><span>Mis Listas</span></button>
       <button class="nav-btn" id="navListaActiva" onclick="verSeccion('lista-activa')"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle><path d="M3 4h2l2.7 11.4a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H6"></path></svg><span>Lista Actual</span></button>
+      <button class="nav-btn" id="navDespensa" onclick="verSeccion('despensa')"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M5 9h14"></path><path d="M8 5v2M8 12v3"></path></svg><span>Despensa</span><span id="badgeNavDespensa" class="nav-badge" style="display:none;" aria-label="Productos por vencer">0</span></button>
     </div>
 
     <div class="main-content" id="mainContentArea">
@@ -169,7 +170,7 @@
         <div class="app-credits">
           Plataforma gratuita y creada sin fines de lucro por <a href="https://www.instagram.com/sabenedettoa" target="_blank" rel="noopener noreferrer">Santiago Benedetto</a> 🇨🇱<br>
           <a href="javascript:void(0)" onclick="abrirModalPrivacidad()" style="font-size: 0.75rem; color: var(--text-muted); text-decoration: underline;"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg><span>Política de Privacidad</span></a><br>
-          <span style="font-size: 0.7rem; opacity: 0.7;"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg><span>Última actualización: Septiembre de 2026 · v5.9.1</span></span>
+          <span style="font-size: 0.7rem; opacity: 0.7;"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg><span>Última actualización: Diciembre de 2026 · v5.10.0</span></span>
         </div>
       </div>
 
@@ -207,7 +208,7 @@
         <div class="app-credits">
           Plataforma gratuita y creada sin fines de lucro por <a href="https://www.instagram.com/sabenedettoa" target="_blank" rel="noopener noreferrer">Santiago Benedetto</a> 🇨🇱<br>
           <a href="javascript:void(0)" onclick="abrirModalPrivacidad()" style="font-size: 0.75rem; color: var(--text-muted); text-decoration: underline;"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg><span>Política de Privacidad</span></a><br>
-          <span style="font-size: 0.7rem; opacity: 0.7;"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg><span>Última actualización: Septiembre de 2026 · v5.9.1</span></span>
+          <span style="font-size: 0.7rem; opacity: 0.7;"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg><span>Última actualización: Diciembre de 2026 · v5.10.0</span></span>
         </div>
       </div>
 
@@ -226,6 +227,22 @@
         </div>
 
         <div id="contenedorListas"></div>
+      </div>
+
+      <div id="secDespensa" style="display: none;">
+        <div class="pantry-header">
+          <h2>Mi Despensa</h2>
+          <p>Lo que tienes en casa y cuándo vence.</p>
+          <div id="resumenDespensa" class="pantry-summary"></div>
+          <div class="pantry-actions">
+            <button class="btn-main-add" type="button" onclick="abrirEscanerDespensa()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2"></path><path d="M17 4h2a1 1 0 0 1 1 1v2"></path><path d="M20 17v2a1 1 0 0 1-1 1h-2"></path><path d="M7 20H5a1 1 0 0 1-1-1v-2"></path><path d="M8 8v8M11 8v8M14 8v8M17 8v8"></path></svg><span>Escanear producto</span></button>
+            <button class="btn-pantry-manual" type="button" onclick="abrirAgregarManualDespensa()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span>Escribir</span></button>
+          </div>
+          <div class="pantry-legend" aria-hidden="true">
+            <span><i class="vencido"></i>Vencido</span><span><i class="pronto"></i>Vence pronto</span><span><i class="semana"></i>Esta semana</span><span><i class="ok"></i>Al día</span>
+          </div>
+        </div>
+        <div id="contenedorDespensa" class="pantry-furniture"></div>
       </div>
 
       <div id="secListaActiva" style="display: none;">
@@ -539,7 +556,7 @@
       <div style="font-size: 0.82rem; background: var(--tab-bg); padding: 10px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 16px;">
         🗓️ <strong>Fecha de Creación:</strong> 25 de julio de 2026<br>
         👨‍💻 <strong>Creador:</strong> Santiago Benedetto (@sabenedettoa) 🇨🇱<br>
-        📌 <strong>Versión Actual:</strong> 5.9.1 (Septiembre 2026)
+        📌 <strong>Versión Actual:</strong> 5.10.0 (Diciembre 2026)
       </div>
 
       <button class="btn-tut next" onclick="cerrarModalAcercaDe()" style="width: 100%;">¡Entendido! 👍</button>
@@ -718,6 +735,50 @@
     </div>
   </div>
 
+  <div id="despensaItemOverlay" class="tutorial-overlay" role="dialog" aria-modal="true" aria-labelledby="despensaFormTitulo">
+    <div class="tutorial-card pantry-form-card">
+      <div id="despensaFormImagen" class="pantry-form-visual"><span>📦</span></div>
+      <h3 id="despensaFormTitulo">Guardar en Mi Despensa</h3>
+      <p id="despensaFormAyuda">Revisa los datos y escribe la fecha de vencimiento que aparece en el envase.</p>
+      <div class="focus-scan-product">
+        <label>Nombre del producto
+          <input type="text" id="despensaNombre" maxlength="120" placeholder="Ej: Yogur natural" autocomplete="off">
+        </label>
+        <div>
+          <span class="pantry-form-label">¿Dónde lo guardas?</span>
+          <div id="despensaUbicaciones" class="pantry-segment" role="group" aria-label="Ubicación">
+            <button type="button" data-ubicacion="refrigerador" onclick="seleccionarUbicacionDespensa('refrigerador')">🧊 Refri</button>
+            <button type="button" data-ubicacion="congelador" onclick="seleccionarUbicacionDespensa('congelador')">❄️ Congelador</button>
+            <button type="button" data-ubicacion="despensa" onclick="seleccionarUbicacionDespensa('despensa')">🥫 Despensa</button>
+          </div>
+        </div>
+        <div class="focus-scan-row">
+          <label>Fecha de vencimiento
+            <input type="date" id="despensaVence">
+          </label>
+          <label>Cantidad
+            <input type="number" id="despensaCantidad" value="1" min="1" max="99" inputmode="numeric">
+          </label>
+        </div>
+        <div class="pantry-quick-dates" aria-label="Fechas rápidas">
+          <button type="button" onclick="fijarVencimientoRapido(3)">+3 días</button>
+          <button type="button" onclick="fijarVencimientoRapido(7)">+1 semana</button>
+          <button type="button" onclick="fijarVencimientoRapido(30)">+1 mes</button>
+          <button type="button" onclick="fijarVencimientoRapido(180)">+6 meses</button>
+          <button type="button" onclick="document.getElementById('despensaVence').value=''">Sin fecha</button>
+        </div>
+      </div>
+      <div id="despensaAccionesEdicion" class="pantry-edit-actions" style="display:none;">
+        <button type="button" class="btn-pantry-secondary" onclick="agregarDespensaAListaCompras()">🛒 Agregar a mi lista</button>
+        <button type="button" class="btn-pantry-secondary danger" onclick="sacarProductoDespensa()">➖ Lo usé / sacar uno</button>
+      </div>
+      <div class="tutorial-actions">
+        <button class="btn-tut prev" type="button" onclick="cerrarFormularioDespensa()">Cancelar</button>
+        <button id="btnGuardarDespensa" class="btn-tut next" type="button" onclick="guardarProductoDespensa()">Guardar</button>
+      </div>
+    </div>
+  </div>
+
   <div id="graficoOverlay" class="tutorial-overlay" role="dialog" aria-modal="true">
     <div class="tutorial-card">
       <div class="tutorial-icon">📊</div>
@@ -772,6 +833,7 @@
   <script src="js/escaner.js"></script>
   <script src="js/presupuesto.js"></script>
   <script src="js/recetas.js"></script>
+  <script src="js/despensa.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/sincronizacion.js"></script>
   <script src="js/listas.js"></script>

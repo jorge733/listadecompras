@@ -9,6 +9,7 @@ const pasosTutorialData = [
   {icon:'🤖',title:'ListAI con revisión',desc:'Pídele menús, compras, lectura de boletas o listas desde una foto. Primero revisas la propuesta y luego decides qué agregar.',tip:'Si ListAI falla, tu texto y tu foto se conservan para que puedas reintentar.'},
   {icon:'🎯',title:'Modo Focus',desc:'En el supermercado, Focus prioriza nombre, cantidad, precio editable, buscador y escáner de código de barras para comprar sin distracciones.',tip:'Puedes alternar Por comprar / Comprados / Todos. Al escanear, la app avisa si detecta un producto con nombre parecido para ayudarte a evitar duplicados.'},
   {icon:'📶',title:'También funciona sin señal',desc:'Si pierdes Internet, tus cambios siguen guardándose en este dispositivo. Al recuperar conexión, la app vuelve a sincronizar.',tip:'Verás una franja informativa mientras estés sin conexión.'},
+  {icon:'🧊',title:'Mi Despensa',desc:'Escanea lo que guardas en el refrigerador, el congelador o la despensa y anota su fecha de vencimiento. Verás cada producto en su repisa, con un color que avisa cuándo vence.',tip:'Toca un producto para cambiar su fecha, sacarlo cuando lo uses o agregarlo a tu lista de compras.'},
   {icon:'📅',title:'Historial de compras',desc:'Al completar todos los productos de una lista, guardamos un resumen local. Luego puedes repetir esa compra desde el menú.',tip:'Ideal para compras mensuales o rutinas que se repiten.'},
   {icon:'👓',title:'Accesibilidad y comodidad',desc:'Puedes agrandar la letra, mantener la pantalla encendida y usar controles grandes. La app también respeta la preferencia de reducir animaciones.',tip:'Todo está pensado para seguir siendo legible y cómodo en el celular.'}
 ];
@@ -392,20 +393,24 @@ function verSeccion(seccion) {
   const secInicio = document.getElementById('secInicio');
   const secMisListas = document.getElementById('secMisListas');
   const secListaActiva = document.getElementById('secListaActiva');
+  const secDespensa = document.getElementById('secDespensa');
 
   const barraNavegacion = document.getElementById('barraNavegacion');
   const navInicio = document.getElementById('navInicio');
   const navMisListas = document.getElementById('navMisListas');
   const navListaActiva = document.getElementById('navListaActiva');
+  const navDespensa = document.getElementById('navDespensa');
 
   secPortada.style.display = 'none';
   secInicio.style.display = 'none';
   secMisListas.style.display = 'none';
   secListaActiva.style.display = 'none';
+  secDespensa.style.display = 'none';
 
   navInicio.classList.remove('active');
   navMisListas.classList.remove('active');
   navListaActiva.classList.remove('active');
+  navDespensa.classList.remove('active');
 
   if (seccion !== 'lista-activa') {
     if (dbListenerRef) {
@@ -436,6 +441,12 @@ function verSeccion(seccion) {
     navMisListas.classList.add('active');
     renderizarListas();
     animarEntradaSeccion(secMisListas);
+  } else if (seccion === 'despensa') {
+    secDespensa.style.display = 'block';
+    barraNavegacion.style.display = 'flex';
+    navDespensa.classList.add('active');
+    renderizarDespensa();
+    if (cambioRealDeSeccion) animarEntradaSeccion(secDespensa);
   } else {
     if (coleccionListas.length === 0) {
       mostrarToast("⚠️ Primero debes crear una lista de compras");
