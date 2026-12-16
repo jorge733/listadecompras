@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "listadecompras",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    // Igual que en Vercel: /index.html se sirve tal cual (sin redirigir a "/"),
+    // lo que necesita el service worker, que guarda "/index.html" en caché.
+    "html_handling": "none",
+    "not_found_handling": "none",
+    // El Worker solo corre para la raíz y los enlaces de invitación; lo demás es estático.
+    "run_worker_first": ["/", "/l", "/l/*"]
+  },
+  "routes": [
+    { "pattern": "listadecompras.website", "custom_domain": true },
+    { "pattern": "www.listadecompras.website", "custom_domain": true }
+  ],
+  "observability": { "enabled": true }
+}
