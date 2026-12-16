@@ -259,7 +259,7 @@ async function compartirLista(lista) {
   }
 }
 
-// Enlace de invitación: /l/CODIGO?n=Nombre. La función api/compartir.js arma la vista previa
+// Enlace de invitación: /l/CODIGO?n=Nombre. El Worker de Cloudflare (worker/index.js) arma la vista previa
 // (WhatsApp, Telegram…) con el nombre de la lista y luego abre la app con /?id=CODIGO.
 function urlInvitacionLista(lista) {
   const nombre = String(lista.nombre || '').trim().slice(0, 60);

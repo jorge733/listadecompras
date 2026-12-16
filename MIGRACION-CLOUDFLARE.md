@@ -1,16 +1,17 @@
 # Migración de Vercel a Cloudflare
 
-El sitio ahora se publica como **Cloudflare Worker con archivos estáticos**:
+**Migración completada (diciembre 2026).** El sitio se publica como **Cloudflare Worker con archivos estáticos**,
+desplegado automáticamente desde la rama `main` (Workers Builds). Los archivos de Vercel ya se eliminaron.
 
-| Antes (Vercel)                         | Ahora (Cloudflare)                                   |
+| Antes (Vercel, eliminado)              | Ahora (Cloudflare)                                   |
 |----------------------------------------|------------------------------------------------------|
 | Archivos estáticos de la raíz          | Igual, servidos por Workers Static Assets            |
 | `vercel.json` (rewrite `/l/:id`)       | `wrangler.jsonc` (`run_worker_first`)                |
 | `api/compartir.js` (función Node)      | `worker/index.js` (misma lógica, en el Worker)       |
 
-`.assetsignore` evita que se publiquen archivos internos (`worker/`, `api/`, `wrangler.jsonc`, etc.).
+`.assetsignore` evita que se publiquen archivos internos (`worker/`, `wrangler.jsonc`, etc.).
 
-## Pasos (una sola vez)
+## Pasos que se siguieron (referencia)
 
 1. **Agregar el dominio a Cloudflare**: en el panel de Cloudflare → *Add a domain* → `listadecompras.website`.
    Cloudflare importa los registros DNS actuales. Revisa que estén los TXT de verificación
